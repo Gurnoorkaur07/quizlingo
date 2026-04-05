@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="QuizLingo language learning logo.png">
+
+    <title>QuizLingo - Master Any Language</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<style>
+    :root {
+    --primary: #4A90E2;
+    --secondary: #50C878;
+    --accent: #FFA500;
+    --background: #F8F9FA;
+    --text: #333333;
+    --text-light: #FFFFFF;
+}
+
+.dark-mode {
+    --primary: #2C3E50;
+    --secondary: #27AE60;
+    --accent: #F39C12;
+    --background: #1A1A1A;
+    --text: #F8F9FA;
+    --text-light: #1A1A1A;
+}
+
+body {
+    font-family: 'Segoe UI';
+    color: var(--text);
+    background-color: var(--background);
+}
+
+.hero {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    text-align: center;
+    padding: 8rem 2rem 6rem;
+}
+
+.btn {
+    display: inline-block;
+    background-color: var(--accent);
+    padding: 10px 25px;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+}
+
+.feature-card{
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.features-card:hover{
+    transform: translateY(-10px);
+}
+
+
+.language-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    transition: 0.3s;
+    text-align: center;
+}
+
+.language-card:hover {
+    transform: translateY(-5px) scale(1.05);
+}
+
+footer {
+    background: #333;
+    color: white;
+    padding: 1rem;
+    text-align: center;
+}
+
+</style>
+<body>
+    <header class="bg-blue-500 text-white p-4 flex justify-between items-center">
+        <div class="flex items-center gap-2">
+            <img src="QuizLingo language learning logo.png" class="h-10 w-10">
+            <h1 class="text-2xl font-bold">QuizLingo</h1>
+        </div>
+            <nav class="space-x-4 flex items-center">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+                <a href="login.html">Log In</a>
+                <button id="dark-mode-toggle" >
+                        🌓
+                    </button>
+    </nav>
+</header>
+        <section class="hero">
+            <h1 class="text-4xl font-bold mb-4">
+                Master Any Language with QuizLingo
+            </h1>
+            <p class="mb-6">
+                Unlock a world of opportunities through immersive and interactive language learning experiences.
+            </p>
+            <a href="login.html" class="btn">Start Learning Now</a>
+        </section>
+
+        <section class="py-16 text-center">
+            <h2 class="text-3xl font-bold mb-10 text-blue-600">Why Choose QuizLingo?</h2>
+            <div class="grid md:grid-cols-3 gap-8 px-10">
+                <div class="bg-white p-6 rounded-lg shadow hover-shadow-xl transition">
+                        <h3 class="text-xl font-bold mb-2">📚 Smart Learning</h3>
+                        <p>Structured lessons from beginner to advanced level.</p>
+                    </div>
+                <div class="bg-white p-6 rounded-lg shadow hover:shadow-xl transition">
+                    <h3 class="text-xl font-bold mb-2">💬 Multiple Languages</h3>
+                    <p>Learn French, Spanish and more languages.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow hover:shadow-xl transition">
+                    <h3 class="text-xl font-bold mb-2">🏆 Achievements</h3>
+                    <p>Earn certificates and track your progess.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 text-center bg-gray-100">
+            <h2 class="text-3xl font-bold mb-8 text-blue-600">Choose Your Language</h2>
+            <div class="flex justify-center gap-10">
+                <a href="french.html" class="bg-white p-6 rounded-xl shadow hover:scale-105 transition">
+                    <div class="text-4xl">FR</div>
+                    <h3 class="mt-2 font-bold text-lg">French</h3>
+                </a>
+                <a href="spanish.html" class="bg-white p-6 rounded-xl shadow hover:scale-105 transition">
+                    <div class="text-4xl">ES</div>
+                    <h3 class="mt-2 font-bold text-lg">Spanish</h3>
+                </a>
+            </div>
+        </section>
+
+    <footer>
+        <p>&copy; 2024 QuizLingo. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.getElementById('dark-mode-toggle').addEventListener('click',()=>{
+            document.body.classList.toggle('dark-mode');
+        })
+    </script>
+
+</body>
+</html>

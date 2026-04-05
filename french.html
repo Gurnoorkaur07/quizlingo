@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Learn French - QuizLingo</title>
+<link rel="icon" href="QuizLingo language learning logo.png">
+
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100">
+
+<header class="bg-blue-500 text-white p-4 flex justify-between items-center">
+    <div class="flex items-center gap-2">
+        <img src="QuizLingo language learning logo.png" class="h-10 w-10">
+        <h1 class="text-xl font-bold">QuizLingo</h1>
+    </div>
+
+    <nav class="space-x-4">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<section class="text-center py-10">
+    <h1 class="text-3xl font-bold text-blue-600">Learn French 🇫🇷</h1>
+</section>
+
+<div class="max-w-4xl mx-auto px-4">
+  <div class="bg-white p-6 rounded-lg shadow mb-6">
+        <h2 class="text-xl font-bold mb-3">Basic Vocabulary</h2>
+        <ul class="space-y-2">
+            <li><strong>Bonjour</strong> - Hello</li>
+            <li><strong>Merci</strong> - Thank you</li>
+            <li><strong>Oui</strong> - Yes</li>
+            <li><strong>Non</strong> - No</li>
+        </ul>
+    </div>
+<div class="bg-white p-6 rounded-lg shadow mb-6 text-center">
+    <h2 class="text-xl font-bold mb-4">French Quiz</h2>
+
+    <p id="question" class="mb-4"></p>
+
+    <div id="options"></div>
+
+    <p id="result" class="mt-4 font-bold"></p>
+    <p id="score" class="mt-2 text-blue-600 font-bold"></p>
+
+    <button onclick="nextQuestion()" 
+        class="mt-4 bg-orange-500 text-white px-4 py-2 rounded hidden" 
+        id="nextBtn">
+        Next
+    </button>
+</div>
+
+</div>
+
+<script>
+const quiz = [
+    {
+        question: "What is 'Hello' in French?",
+        options: ["Bonjour", "Merci", "Oui"],
+        answer: 0
+    },
+    {
+        question: "What is 'Thank you' in French?",
+        options: ["Bonjour", "Merci", "Non"],
+        answer: 1
+    },
+    {
+        question: "What is 'Yes' in French?",
+        options: ["Oui", "Non", "Merci"],
+        answer: 0
+    }
+];
+
+let current = 0;
+let score = 0;
+
+function loadQuestion(){
+    document.getElementById("question").innerText = quiz[current].question;
+    const optionsDiv = document.getElementById("options");
+    optionsDiv.innerHTML = "";
+
+    quiz[current].options.forEach((opt, index)=>{
+        const btn = document.createElement("button");
+        btn.innerText = opt;
+        btn.className = "block w-full mb-2 p-2 border rounded";
+        btn.onclick = ()=>checkAnswer(index);
+        optionsDiv.appendChild(btn);
+    });
+
+    document.getElementById("nextBtn").style.display = "none";
+}
+
+function checkAnswer(index){
+    const result = document.getElementById("result");
+
+    if(index === quiz[current].answer){
+        score++;
+        result.innerText = "Correct ✅";
+        result.style.color = "green";
+    } else {
+        result.innerText = "Wrong ❌";
+        result.style.color = "red";
+    }
+
+    document.getElementById("score").innerText = "Score: " + score;
+    document.getElementById("nextBtn").style.display = "inline-block";
+}
+
+function nextQuestion(){
+    current++;
+
+    if(current < quiz.length){
+        loadQuestion();
+        document.getElementById("result").innerText = "";
+    } else {
+        document.getElementById("question").innerText = "Quiz Completed 🎉";
+        document.getElementById("options").innerHTML = "";
+        document.getElementById("result").innerText = "Final Score: " + score + "/" + quiz.length;
+        document.getElementById("nextBtn").style.display = "none";
+    }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
